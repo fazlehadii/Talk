@@ -9,7 +9,6 @@ export default function Navbar() {
           fixed top-0 z-50 isolate
           flex w-full items-center justify-between
           border-b border-white/10
-          bg-secondary/40
           before:pointer-events-none
           before:absolute before:inset-0 before:-z-1
           before:rounded-[inherit]

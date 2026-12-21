@@ -32,6 +32,7 @@ export default function Home() {
 
       <div className="absolute bottom-0 left-0 w-full h-[150px] sm:h-[190px] md:h-[260px] lg:h-[300px] pointer-events-none -z-10">
         <img src="/hero.svg" alt="" className="block w-full h-full" />
+        {/* make sure to paste hero img as inline svg and elsewhere where needed too */}
       </div>
     </section>
   );
