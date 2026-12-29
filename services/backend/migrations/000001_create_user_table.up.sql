@@ -1,5 +1,5 @@
 CREATE TABLE users (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     username TEXT NOT NULL CHECK (char_length(trim(username)) BETWEEN 3 AND 30),
     email TEXT NOT NULL CHECK (
         char_length(email) BETWEEN 3 AND 254
