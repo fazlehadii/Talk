@@ -1,7 +1,7 @@
 CREATE TABLE sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    device_id UUID --NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+    device_id UUID, --NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
     current_refresh_token_hash TEXT NOT NULL UNIQUE,
     previous_refresh_token_hash TEXT UNIQUE,
     created_ip INET NOT NULL,
