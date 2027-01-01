@@ -12,22 +12,22 @@ import (
 )
 
 const (
-	memory    uint32 = 19 * 1024
-	threads   uint8  = 1
-	time      uint32 = 3
-	keyLength uint32 = 32
+	memory     uint32 = 19 * 1024
+	threads    uint8  = 1
+	iterations uint32 = 3
+	keyLength  uint32 = 32
 )
 
 func HashPassword(pwStr string) string {
 	salt := make([]byte, 16)
 	rand.Read(salt)
 
-	key := argon2.IDKey([]byte(pwStr), salt, time, memory, threads, keyLength)
+	key := argon2.IDKey([]byte(pwStr), salt, iterations, memory, threads, keyLength)
 
 	b64Salt := base64.RawStdEncoding.EncodeToString(salt)
 	b64Key := base64.RawStdEncoding.EncodeToString(key)
 
-	hash := fmt.Sprintf("$argon2id$v=%d$m=%d,t=%d,p=%d$%s$%s", argon2.Version, memory, time, threads, b64Salt, b64Key)
+	hash := fmt.Sprintf("$argon2id$v=%d$m=%d,t=%d,p=%d$%s$%s", argon2.Version, memory, iterations, threads, b64Salt, b64Key)
 
 	return hash
 }
